@@ -1,0 +1,8 @@
+[package]
+name = "halo2_point_addition"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+halo2_proofs = "0.3.0"
+pasta_curves = "0.5.1"
