@@ -1,0 +1,12 @@
+[package]
+name = "add-ec-nn"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+halo2_proofs = "0.3.0"
+halo2curves = "0.8.0"
+rand = "0.8"
+
+[dev-dependencies]
+criterion = "0.3"
