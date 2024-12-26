@@ -1,0 +1,9 @@
+[package]
+name = "non-native-ec-add"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+halo2_proofs = "0.4"
+ff = "0.12"
+group = "0.12"

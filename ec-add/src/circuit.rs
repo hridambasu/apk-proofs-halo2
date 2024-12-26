@@ -3,8 +3,6 @@ use halo2_proofs::{
     plonk::{Circuit, ConstraintSystem, Error},
 };
 
-use 
-
 #[derive(Clone)]
 pub struct PointAdditionConfig {
     pub x1: halo2_proofs::plonk::Column<halo2_proofs::plonk::Advice>,
