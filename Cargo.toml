@@ -1,0 +1,45 @@
+[package]
+name = "apk-halo2"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.91.1"
+authors = ["Hridam Basu <hridam.basu@gmail.com>"]
+description = "Halo2 circuits that prove BLS12-381 aggregate public keys (APK) for light-client signature verification"
+license = "MIT"
+repository = "https://github.com/hridambasu/apk-halo2"
+readme = "README.md"
+keywords = ["zk-snark", "halo2", "bls12-381", "light-client", "cryptography"]
+categories = ["cryptography"]
+exclude = [".github/"]
+
+[dependencies]
+halo2-base = { version = "0.5.6", default-features = false }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+rand_chacha = "0.3"
+rand_core = "0.6"
+thiserror = "2"
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
+rand = "0.8"
+
+[[bench]]
+name = "apk"
+harness = false
+
+[[example]]
+name = "prove"
+
+# Witness generation and the mock prover do a lot of big-integer and field
+# arithmetic; unoptimised builds are unusably slow, so optimise dev/test too.
+[profile.dev]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
